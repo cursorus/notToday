@@ -6,7 +6,7 @@ include $(THEOS)/makefiles/common.mk
 
 TWEAK_NAME = NotToday
 NotToday_FILES = Tweak.x
-NotToday_CFLAGS = -fobjc-arc
+NotToday_CFLAGS = -fobjc-arc -Wno-deprecated-declarations
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 SUBPROJECTS += prefs
