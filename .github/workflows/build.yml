@@ -1,5 +1,7 @@
 name: build
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   deb:
     runs-on: ubuntu-latest
@@ -19,3 +21,6 @@ jobs:
         with:
           name: NotToday-deb
           path: packages/*.deb
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "build-${{ github.run_number }}" packages/*.deb --title "NotToday build ${{ github.run_number }}" --notes "rootless, iOS 15+" --target "$GITHUB_SHA"
