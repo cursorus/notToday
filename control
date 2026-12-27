@@ -1,0 +1,9 @@
+Package: com.cursorus.nottoday
+Name: NotToday
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Description: Block alert popups in selected apps
+Maintainer: cursorus
+Author: cursorus
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader
